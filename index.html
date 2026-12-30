@@ -9504,6 +9504,439 @@
                 transform: none !important;
             }
         }
+
+        /* ======================================================================
+           11. TEXT FLIPPING BOARD (WHAT WE DO SECTION)
+           ====================================================================== */
+        .tfb-demo-wrap {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding-top: 2.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .tfb-demo-wrap {
+                padding-top: 3rem;
+            }
+        }
+
+        .tfb-board,
+        .tfb-board * {
+            box-sizing: border-box;
+        }
+
+        .tfb-board {
+            position: relative;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+            max-width: 48rem;
+            border-radius: 0.75rem;
+            background-color: #f5f5f5;
+            padding: 0.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 768px) {
+            .tfb-board {
+                border-radius: 1rem;
+                padding: 1rem;
+            }
+        }
+
+        .tfb-grid {
+            display: grid;
+            grid-template-columns: repeat(22, minmax(0, 1fr));
+            gap: 1px;
+        }
+
+        @media (min-width: 768px) {
+            .tfb-grid {
+                gap: 3px;
+            }
+        }
+
+        .tfb-cell {
+            display: flex;
+            flex-direction: column;
+            aspect-ratio: 3 / 6;
+            overflow: hidden;
+            border-radius: 2px;
+            border: 1px solid #d4d4d4;
+        }
+
+        @media (min-width: 768px) {
+            .tfb-cell {
+                border-radius: 3px;
+                border-width: 2px;
+            }
+        }
+
+        .tfb-color-cell {
+            aspect-ratio: 3 / 5;
+            border-radius: 3px;
+            border: 2px solid #d4d4d4;
+        }
+
+        .tfb-stage {
+            position: relative;
+            flex: 1 1 0%;
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+
+        .tfb-hinges {
+            position: absolute;
+            inset: 0;
+            z-index: 40;
+            display: none;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        @media (min-width: 768px) {
+            .tfb-hinges {
+                display: flex;
+            }
+        }
+
+        .tfb-hinge-pin-l,
+        .tfb-hinge-pin-r {
+            height: 50%;
+            width: 1px;
+            background-color: #d4d4d4;
+        }
+
+        .tfb-hinge-pin-l {
+            border-top-right-radius: 0.125rem;
+            border-bottom-right-radius: 0.125rem;
+        }
+
+        .tfb-hinge-pin-r {
+            border-top-left-radius: 0.125rem;
+            border-bottom-left-radius: 0.125rem;
+        }
+
+        .tfb-hinge-bar {
+            display: flex;
+            height: 1px;
+            flex: 1 1 0%;
+            background-color: #d4d4d4;
+        }
+
+        .tfb-half-top,
+        .tfb-flap-top {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: calc(50% - 0.5px);
+            overflow: hidden;
+            border-top-left-radius: 3px;
+            border-top-right-radius: 3px;
+        }
+
+        .tfb-half-bottom,
+        .tfb-flap-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: calc(50% - 0.5px);
+            overflow: hidden;
+            border-bottom-left-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+
+        .tfb-flap-top,
+        .tfb-flap-bottom {
+            z-index: 10;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
+        .tfb-flap-top {
+            transform-origin: bottom center;
+        }
+
+        .tfb-flap-bottom {
+            transform-origin: top center;
+        }
+
+        .tfb-flap-top.is-idle,
+        .tfb-flap-bottom.is-idle {
+            display: none;
+        }
+
+        .tfb-char {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 200%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            letter-spacing: 0.025em;
+            font-size: clamp(6px, 2vw, 22px);
+            line-height: 1;
+        }
+
+        .tfb-char--top {
+            top: 0;
+        }
+
+        .tfb-char--bottom {
+            bottom: 0;
+        }
+
+        .tfb-bg-default {
+            background-color: rgba(229, 229, 229, 0.8);
+        }
+
+        .tfb-bg-flap-default {
+            background-color: #f5f5f5;
+        }
+
+        .tfb-text-default {
+            color: #262626;
+        }
+
+        .tfb-accent-red-top {
+            background-color: #dc2626;
+        }
+
+        .tfb-accent-red-bottom {
+            background-color: #b91c1c;
+        }
+
+        .tfb-accent-orange-top {
+            background-color: #f97316;
+        }
+
+        .tfb-accent-orange-bottom {
+            background-color: #ea580c;
+        }
+
+        .tfb-accent-yellow-top {
+            background-color: #facc15;
+        }
+
+        .tfb-accent-yellow-bottom {
+            background-color: #eab308;
+        }
+
+        .tfb-accent-green-top {
+            background-color: #16a34a;
+        }
+
+        .tfb-accent-green-bottom {
+            background-color: #15803d;
+        }
+
+        .tfb-accent-blue-top {
+            background-color: #2563eb;
+        }
+
+        .tfb-accent-blue-bottom {
+            background-color: #1d4ed8;
+        }
+
+        .tfb-accent-violet-top {
+            background-color: #7c3aed;
+        }
+
+        .tfb-accent-violet-bottom {
+            background-color: #6d28d9;
+        }
+
+        .tfb-accent-white-top {
+            background-color: #ffffff;
+        }
+
+        .tfb-accent-white-bottom {
+            background-color: #f5f5f5;
+        }
+
+        .tfb-accent-text-white {
+            color: #ffffff;
+        }
+
+        .tfb-accent-text-dark {
+            color: #171717;
+        }
+
+        .tfb-shade {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+        }
+
+        .tfb-shade--cast {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), transparent 60%);
+        }
+
+        .tfb-shade--top {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
+        }
+
+        .tfb-shade--bottom {
+            background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6));
+        }
+
+        .tfb-split {
+            pointer-events: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            z-index: 20;
+            height: 1px;
+            transform: translateY(-0.5px);
+            background-color: rgba(163, 163, 163, 0.5);
+        }
+
+        .tfb-stripes {
+            height: 0.5rem;
+            width: 100%;
+            background: repeating-linear-gradient(to bottom, currentColor 0, currentColor 1px, transparent 1px, transparent 0.15rem);
+            -webkit-mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+            mask-image: linear-gradient(to top, #000 50%, transparent 100%);
+            color: #a3a3a3;
+            opacity: 0.2;
+        }
+
+        @media (min-width: 768px) {
+            .tfb-stripes {
+                height: 1rem;
+                background: repeating-linear-gradient(to bottom, currentColor 0, currentColor 1px, transparent 1px, transparent 0.2rem);
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .tfb-board {
+                background-color: #171717;
+                box-shadow: 0 20px 70px -15px rgba(0, 0, 0, 0.6);
+            }
+
+            .tfb-cell,
+            .tfb-color-cell {
+                border-color: #000000;
+            }
+
+            .tfb-hinge-pin-l,
+            .tfb-hinge-pin-r,
+            .tfb-hinge-bar {
+                background-color: #000000;
+            }
+
+            .tfb-bg-default {
+                background-color: #171717;
+            }
+
+            .tfb-bg-flap-default {
+                background-color: #262626;
+            }
+
+            .tfb-text-default {
+                color: #ffffff;
+            }
+
+            .tfb-shade--cast {
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 60%);
+            }
+
+            .tfb-shade--top {
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
+            }
+
+            .tfb-shade--bottom {
+                background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+            }
+
+            .tfb-split {
+                background-color: rgba(0, 0, 0, 0.5);
+            }
+
+            .tfb-stripes {
+                color: #000000;
+                opacity: 1;
+            }
+        }
+
+        html.dark .tfb-board {
+            background-color: #171717;
+            box-shadow: 0 20px 70px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        html.dark .tfb-cell,
+        html.dark .tfb-color-cell {
+            border-color: #000000;
+        }
+
+        html.dark .tfb-hinge-pin-l,
+        html.dark .tfb-hinge-pin-r,
+        html.dark .tfb-hinge-bar {
+            background-color: #000000;
+        }
+
+        html.dark .tfb-bg-default {
+            background-color: #171717;
+        }
+
+        html.dark .tfb-bg-flap-default {
+            background-color: #262626;
+        }
+
+        html.dark .tfb-text-default {
+            color: #ffffff;
+        }
+
+        html.dark .tfb-shade--cast {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 60%);
+        }
+
+        html.dark .tfb-shade--top {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
+        }
+
+        html.dark .tfb-shade--bottom {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+        }
+
+        html.dark .tfb-split {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        html.dark .tfb-stripes {
+            color: #000000;
+            opacity: 1;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .tfb-flap-top,
+            .tfb-flap-bottom,
+            .tfb-shade {
+                display: none !important;
+                animation: none !important;
+            }
+        }
     </style>
 
 </head>
@@ -9945,6 +10378,11 @@
                         </nav>
                     </div>
                 </article>
+
+                <div class="tfb-demo-wrap reveal">
+                    <div id="whatWeDoFlipBoard" class="tfb-board" role="region" tabindex="0"
+                        aria-label="What We Do Live Display Board" title="Click to show next message"></div>
+                </div>
             </div>
         </section>
 
@@ -12246,194 +12684,39 @@
                             class="text-[11px] font-mono font-semibold uppercase tracking-[0.15em] text-neutral-500 mb-3">
                             What's included
                         </h4>
-                        <ul class="divide-y divide-black/[0.06] text-[13px] font-sans">
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Professional Real Estate Website</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    A responsive website presenting the agency, its services, property portfolio and
-                                    business information.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Property Listings</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Dedicated sections to display available properties with images, pricing and
-                                    essential property information.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Dedicated Property Pages</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Individual pages for each property, including descriptions, images, specifications
-                                    and enquiry options.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Property Search &amp; Filters</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Allow visitors to discover properties based on relevant criteria.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Enquiry System</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Enable potential buyers and clients to submit property-related enquiries.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>WhatsApp Integration</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Allow visitors to contact the agency directly through WhatsApp.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Google Maps Integration</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Display property locations and help visitors understand their geographical
-                                    locations.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Basic SEO Setup</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Essential search engine optimisation to improve online discoverability.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Lead Capture</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Capture and organise potential customer enquiries through the website.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Premium UGC-Style Property Showcase Videos</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                        Capture and organise potential customer enquiries through the website.
-                                    </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Premium UGC-Style Property Showcase Videos</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Includes 5 premium UGC-style property showcase videos to present properties through
-                                    engaging, authentic-looking video content. Additional videos can be purchased
-                                    separately at an extra cost.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>30-Day Technical Support</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
-                                    Technical assistance and support for 30 days after delivery.
-                                </span>
-                            </li>
+                        Capture and organise potential customer enquiries through the website.
+                        </span>
+                        </li>
+                        <li
+                            class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                            <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0" aria-hidden="true">
+                                    <use href="#li-check" />
+                                </svg>
+                                <span>Premium UGC-Style Property Showcase Videos</span>
+                            </span>
+                            <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
+                                Includes 5 premium UGC-style property showcase videos to present properties through
+                                engaging, authentic-looking video content. Additional videos can be purchased
+                                separately at an extra cost.
+                            </span>
+                        </li>
+                        <li
+                            class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                            <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0" aria-hidden="true">
+                                    <use href="#li-check" />
+                                </svg>
+                                <span>30-Day Technical Support</span>
+                            </span>
+                            <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
+                                Technical assistance and support for 30 days after delivery.
+                            </span>
+                        </li>
                         </ul>
                     </div>
 
@@ -15470,6 +15753,549 @@
                     if (!prefersReducedMotion) requestAnimationFrame(renderGrass);
                 }
                 requestAnimationFrame(renderGrass);
+            })();
+
+            /* ═══════════════════════════════════════════════════════════════
+               TEXT FLIPPING BOARD (SECTION 3: WHAT WE DO)
+            ═══════════════════════════════════════════════════════════════ */
+            (function initWhatWeDoFlipBoard() {
+                const mountEl = document.getElementById('whatWeDoFlipBoard');
+                if (!mountEl) return;
+
+                const FLAP_CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$()-+&=;:'\"%,./?°";
+                const BOARD_ROWS = 6;
+                const BOARD_COLS = 22;
+
+                const BASE_COL_DELAY = 30;
+                const BASE_ROW_DELAY = 20;
+                const BASE_STEP_MS = 55;
+                const BASE_FLIP_S = 0.35;
+                const BASE_TOTAL_S =
+                    ((BOARD_COLS - 1) * BASE_COL_DELAY +
+                        (BOARD_ROWS - 1) * BASE_ROW_DELAY +
+                        8 * BASE_STEP_MS) /
+                    1000;
+
+                const ACCENT_COLORS = [
+                    { top: 'tfb-accent-red-top', bottom: 'tfb-accent-red-bottom', text: 'tfb-accent-text-white' },
+                    { top: 'tfb-accent-orange-top', bottom: 'tfb-accent-orange-bottom', text: 'tfb-accent-text-white' },
+                    { top: 'tfb-accent-yellow-top', bottom: 'tfb-accent-yellow-bottom', text: 'tfb-accent-text-dark' },
+                    { top: 'tfb-accent-green-top', bottom: 'tfb-accent-green-bottom', text: 'tfb-accent-text-white' },
+                    { top: 'tfb-accent-blue-top', bottom: 'tfb-accent-blue-bottom', text: 'tfb-accent-text-white' },
+                    { top: 'tfb-accent-violet-top', bottom: 'tfb-accent-violet-bottom', text: 'tfb-accent-text-white' },
+                    { top: 'tfb-accent-white-top', bottom: 'tfb-accent-white-bottom', text: 'tfb-accent-text-dark' }
+                ];
+
+                const COLOR_MAP = {
+                    '{R}': '#D32F2F',
+                    '{O}': '#F57C00',
+                    '{Y}': '#FBC02D',
+                    '{G}': '#43A047',
+                    '{B}': '#1E88E5',
+                    '{V}': '#8E24AA',
+                    '{W}': '#FAFAFA'
+                };
+
+                const MESSAGES = [
+                    'FORGE SOFTWARES\nWEBSITES & AI BOTS\nBUILT TO GROW',
+                    'RESTAURANTS & GYMS\nREAL ESTATE & CLINICS\nCUSTOM DIGITAL SYSTEMS',
+                    'ULTRA-FAST WEBSITES\nZERO BLOAT CODE\nSUB-100MS SPEED',
+                    'AUTOMATE DAILY TASKS\nCAPTURE LEADS 24/7\nLESS MANUAL WORK',
+                    'ONE-TIME PAYMENT\nZERO SUBSCRIPTIONS\nBUILT FOR YOUR BRAND'
+                ];
+
+                const reducedMotionMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+                let reduceMotion = !!(reducedMotionMq && reducedMotionMq.matches);
+                if (reducedMotionMq) {
+                    const handleRmChange = (ev) => { reduceMotion = !!ev.matches; };
+                    if (typeof reducedMotionMq.addEventListener === 'function') {
+                        reducedMotionMq.addEventListener('change', handleRmChange);
+                    } else if (typeof reducedMotionMq.addListener === 'function') {
+                        reducedMotionMq.addListener(handleRmChange);
+                    }
+                }
+
+                function parseRow(row) {
+                    const cells = [];
+                    let i = 0;
+                    while (i < row.length) {
+                        if (row[i] === '{' && i + 2 < row.length && row[i + 2] === '}') {
+                            const code = row.substring(i, i + 3);
+                            if (COLOR_MAP[code]) {
+                                cells.push({ type: 'color', hex: COLOR_MAP[code] });
+                                i += 3;
+                                continue;
+                            }
+                        }
+                        cells.push({ type: 'char', value: row[i] });
+                        i++;
+                    }
+                    return cells;
+                }
+
+                function wrapParagraph(paragraph, maxCols) {
+                    const lines = [];
+                    const words = paragraph.split(/[ \t]+/).filter(Boolean);
+                    let currentLine = '';
+
+                    for (const word of words) {
+                        if (word.length > maxCols) {
+                            if (currentLine) {
+                                lines.push(currentLine);
+                                currentLine = '';
+                            }
+                            lines.push(word.slice(0, maxCols));
+                            continue;
+                        }
+                        if (!currentLine) {
+                            currentLine = word;
+                        } else if (currentLine.length + 1 + word.length <= maxCols) {
+                            currentLine += ' ' + word;
+                        } else {
+                            lines.push(currentLine);
+                            currentLine = word;
+                        }
+                    }
+
+                    if (currentLine) lines.push(currentLine);
+                    return lines;
+                }
+
+                function wrapText(input, maxCols) {
+                    return input
+                        .split('\n')
+                        .flatMap((paragraph) => (paragraph.trim() === '' ? [''] : wrapParagraph(paragraph, maxCols)));
+                }
+
+                function buildBoardGrid(options) {
+                    const grid = Array.from({ length: BOARD_ROWS }, () =>
+                        Array.from({ length: BOARD_COLS }, () => ({ type: 'char', value: ' ' }))
+                    );
+
+                    if (options.text) {
+                        const lines = wrapText(options.text, BOARD_COLS).slice(0, BOARD_ROWS);
+                        const startRow = Math.max(0, Math.floor((BOARD_ROWS - lines.length) / 2));
+                        lines.forEach((line, i) => {
+                            const row = startRow + i;
+                            if (row >= BOARD_ROWS) return;
+                            const parsed = parseRow(line);
+                            const startCol = Math.max(0, Math.floor((BOARD_COLS - parsed.length) / 2));
+                            parsed.forEach((cell, c) => {
+                                if (startCol + c < BOARD_COLS) {
+                                    grid[row][startCol + c] = cell;
+                                }
+                            });
+                        });
+                    } else if (options.rows) {
+                        options.rows.forEach((row, r) => {
+                            if (r >= BOARD_ROWS) return;
+                            const parsed = parseRow(row);
+                            parsed.forEach((cell, c) => {
+                                if (c < BOARD_COLS) {
+                                    grid[r][c] = cell;
+                                }
+                            });
+                        });
+                    }
+
+                    return grid;
+                }
+
+                function cancelAnimations(anims) {
+                    for (let i = 0; i < anims.length; i++) {
+                        try {
+                            if (anims[i]) anims[i].cancel();
+                        } catch (e) { }
+                    }
+                    anims.length = 0;
+                }
+
+                function createFlapCell() {
+                    const root = document.createElement('div');
+                    root.className = 'tfb-cell';
+
+                    const stage = document.createElement('div');
+                    stage.className = 'tfb-stage';
+
+                    const hinges = document.createElement('div');
+                    hinges.className = 'tfb-hinges';
+                    const pinL = document.createElement('div');
+                    pinL.className = 'tfb-hinge-pin-l';
+                    const bar = document.createElement('div');
+                    bar.className = 'tfb-hinge-bar';
+                    const pinR = document.createElement('div');
+                    pinR.className = 'tfb-hinge-pin-r';
+                    hinges.append(pinL, bar, pinR);
+
+                    const halfTop = document.createElement('div');
+                    halfTop.className = 'tfb-half-top tfb-bg-default';
+                    const topChar = document.createElement('div');
+                    topChar.className = 'tfb-char tfb-char--top tfb-text-default';
+                    topChar.textContent = '\u00A0';
+                    halfTop.appendChild(topChar);
+
+                    const halfBottom = document.createElement('div');
+                    halfBottom.className = 'tfb-half-bottom tfb-bg-default';
+                    const bottomChar = document.createElement('div');
+                    bottomChar.className = 'tfb-char tfb-char--bottom tfb-text-default';
+                    bottomChar.textContent = '\u00A0';
+                    const castShade = document.createElement('div');
+                    castShade.className = 'tfb-shade tfb-shade--cast';
+                    halfBottom.append(bottomChar, castShade);
+
+                    const flapTop = document.createElement('div');
+                    flapTop.className = 'tfb-flap-top tfb-bg-flap-default is-idle';
+                    const flapTopChar = document.createElement('div');
+                    flapTopChar.className = 'tfb-char tfb-char--top tfb-text-default';
+                    flapTopChar.textContent = '\u00A0';
+                    const flapTopShade = document.createElement('div');
+                    flapTopShade.className = 'tfb-shade tfb-shade--top';
+                    flapTop.append(flapTopChar, flapTopShade);
+
+                    const flapBottom = document.createElement('div');
+                    flapBottom.className = 'tfb-flap-bottom tfb-bg-default is-idle';
+                    const flapBottomChar = document.createElement('div');
+                    flapBottomChar.className = 'tfb-char tfb-char--bottom tfb-text-default';
+                    flapBottomChar.textContent = '\u00A0';
+                    const flapBottomShade = document.createElement('div');
+                    flapBottomShade.className = 'tfb-shade tfb-shade--bottom';
+                    flapBottom.append(flapBottomChar, flapBottomShade);
+
+                    const split = document.createElement('div');
+                    split.className = 'tfb-split';
+
+                    stage.append(hinges, halfTop, halfBottom, flapTop, flapBottom, split);
+
+                    const stripes = document.createElement('div');
+                    stripes.className = 'tfb-stripes';
+
+                    root.append(stage, stripes);
+
+                    const colorEl = document.createElement('div');
+                    colorEl.className = 'tfb-color-cell';
+
+                    const state = {
+                        mode: 'char',
+                        root,
+                        colorEl,
+                        halfTop,
+                        topChar,
+                        halfBottom,
+                        bottomChar,
+                        castShade,
+                        flapTop,
+                        flapTopChar,
+                        flapTopShade,
+                        flapBottom,
+                        flapBottomChar,
+                        flapBottomShade,
+                        cur: ' ',
+                        prev: ' ',
+                        tgt: null,
+                        accent: null,
+                        prevAccent: null,
+                        flipId: 0,
+                        startTimer: null,
+                        stepTimer: null,
+                        anims: []
+                    };
+
+                    function clearTimers() {
+                        if (state.startTimer) {
+                            clearTimeout(state.startTimer);
+                            state.startTimer = null;
+                        }
+                        if (state.stepTimer) {
+                            clearTimeout(state.stepTimer);
+                            state.stepTimer = null;
+                        }
+                    }
+
+                    function applyVisual(curChar, prevChar, curAccent, prevAcc, animate, flipDuration) {
+                        const show = curChar === ' ' ? '\u00A0' : curChar;
+                        const showPrev = prevChar === ' ' ? '\u00A0' : prevChar;
+
+                        const topBg = curAccent ? curAccent.top : 'tfb-bg-default';
+                        const bottomBg = curAccent ? curAccent.bottom : 'tfb-bg-default';
+                        const textColor = curAccent ? curAccent.text : 'tfb-text-default';
+
+                        const flapTopBg = prevAcc ? prevAcc.top : 'tfb-bg-flap-default';
+                        const flapTextColor = prevAcc ? prevAcc.text : 'tfb-text-default';
+
+                        halfTop.className = 'tfb-half-top ' + topBg;
+                        topChar.className = 'tfb-char tfb-char--top ' + textColor;
+                        topChar.textContent = show;
+
+                        halfBottom.className = 'tfb-half-bottom ' + bottomBg;
+                        bottomChar.className = 'tfb-char tfb-char--bottom ' + textColor;
+                        bottomChar.textContent = show;
+
+                        cancelAnimations(state.anims);
+
+                        if (!animate || reduceMotion || typeof flapTop.animate !== 'function') {
+                            flapTop.classList.add('is-idle');
+                            flapBottom.classList.add('is-idle');
+                            castShade.style.opacity = '0';
+                            return;
+                        }
+
+                        flapTop.className = 'tfb-flap-top ' + flapTopBg;
+                        flapTopChar.className = 'tfb-char tfb-char--top ' + flapTextColor;
+                        flapTopChar.textContent = showPrev;
+
+                        flapBottom.className = 'tfb-flap-bottom ' + bottomBg;
+                        flapBottomChar.className = 'tfb-char tfb-char--bottom ' + textColor;
+                        flapBottomChar.textContent = show;
+
+                        const flipMs = flipDuration * 1000;
+                        const bottomDelayMs = flipMs * 0.5;
+                        const bottomMs = flipMs * 0.85;
+                        const stepFlipId = state.flipId;
+
+                        const aCast = castShade.animate(
+                            [{ opacity: 0.5 }, { opacity: 0 }],
+                            { duration: flipMs * 1.3, easing: 'ease-out', fill: 'forwards' }
+                        );
+                        const aTop = flapTop.animate(
+                            [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-100deg)' }],
+                            { duration: flipMs, easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)', fill: 'forwards' }
+                        );
+                        const aTopShade = flapTopShade.animate(
+                            [{ opacity: 0 }, { opacity: 0.6 }],
+                            { duration: flipMs, easing: 'linear', fill: 'forwards' }
+                        );
+                        const aBottom = flapBottom.animate(
+                            [{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }],
+                            { duration: bottomMs, delay: bottomDelayMs, easing: 'cubic-bezier(0.33, 1.55, 0.64, 1)', fill: 'both' }
+                        );
+                        const aBottomShade = flapBottomShade.animate(
+                            [{ opacity: 0.4 }, { opacity: 0 }],
+                            { duration: bottomMs, delay: bottomDelayMs, easing: 'linear', fill: 'both' }
+                        );
+
+                        aBottom.onfinish = () => {
+                            if (state.flipId === stepFlipId) {
+                                flapTop.classList.add('is-idle');
+                                flapBottom.classList.add('is-idle');
+                            }
+                        };
+
+                        state.anims.push(aCast, aTop, aTopShade, aBottom, aBottomShade);
+                    }
+
+                    function setTarget(target, delay, stepMs, flipDuration) {
+                        const upper = String(target || ' ').toUpperCase();
+                        const normalized = FLAP_CHARS.includes(upper) ? upper : ' ';
+                        if (normalized === state.tgt) return;
+
+                        clearTimers();
+                        state.tgt = normalized;
+
+                        if (normalized === ' ' && state.cur === ' ') return;
+
+                        if (reduceMotion) {
+                            state.prev = state.cur;
+                            state.prevAccent = state.accent;
+                            state.cur = normalized;
+                            state.accent = null;
+                            state.flipId += 1;
+                            applyVisual(normalized, state.prev, null, state.prevAccent, false, flipDuration);
+                            return;
+                        }
+
+                        const scrambleCount =
+                            normalized === ' '
+                                ? 8 + Math.floor(Math.random() * 8)
+                                : 25 + Math.floor(Math.random() * 15);
+
+                        const runStep = (i) => {
+                            if (reduceMotion) {
+                                state.prev = state.cur;
+                                state.prevAccent = state.accent;
+                                state.cur = normalized;
+                                state.accent = null;
+                                state.flipId += 1;
+                                applyVisual(normalized, state.prev, null, state.prevAccent, false, flipDuration);
+                                return;
+                            }
+
+                            const isLast = i === scrambleCount;
+                            const ch = isLast
+                                ? normalized
+                                : FLAP_CHARS[1 + Math.floor(Math.random() * (FLAP_CHARS.length - 1))];
+
+                            const newAccent = isLast
+                                ? null
+                                : Math.random() < 0.2
+                                    ? ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)]
+                                    : null;
+
+                            state.prev = state.cur;
+                            state.prevAccent = state.accent;
+                            state.cur = ch;
+                            state.accent = newAccent;
+                            state.flipId += 1;
+
+                            applyVisual(ch, state.prev, newAccent, state.prevAccent, true, flipDuration);
+
+                            if (!isLast) {
+                                state.stepTimer = setTimeout(() => runStep(i + 1), stepMs);
+                            }
+                        };
+
+                        state.startTimer = setTimeout(() => runStep(1), delay);
+                    }
+
+                    function setMode(nextMode, hexColor) {
+                        if (nextMode === 'color') {
+                            clearTimers();
+                            cancelAnimations(state.anims);
+                            state.tgt = null;
+                            state.cur = ' ';
+                            state.accent = null;
+                            colorEl.style.backgroundColor = hexColor || '#FAFAFA';
+                            if (state.mode !== 'color' && root.parentNode) {
+                                root.parentNode.replaceChild(colorEl, root);
+                            }
+                            state.mode = 'color';
+                        } else {
+                            if (state.mode !== 'char' && colorEl.parentNode) {
+                                colorEl.parentNode.replaceChild(root, colorEl);
+                            }
+                            state.mode = 'char';
+                        }
+                    }
+
+                    return { root, setTarget, setMode };
+                }
+
+                const srStatus = document.createElement('span');
+                srStatus.className = 'sr-only';
+                srStatus.setAttribute('aria-live', 'polite');
+
+                const gridEl = document.createElement('div');
+                gridEl.className = 'tfb-grid';
+                gridEl.setAttribute('aria-hidden', 'true');
+
+                const cellMatrix = [];
+                const frag = document.createDocumentFragment();
+                for (let r = 0; r < BOARD_ROWS; r++) {
+                    const rowArr = [];
+                    for (let c = 0; c < BOARD_COLS; c++) {
+                        const cell = createFlapCell();
+                        rowArr.push(cell);
+                        frag.appendChild(cell.root);
+                    }
+                    cellMatrix.push(rowArr);
+                }
+                gridEl.appendChild(frag);
+                mountEl.append(srStatus, gridEl);
+
+                function renderBoard(options, duration = BASE_TOTAL_S) {
+                    const scale = duration / BASE_TOTAL_S;
+                    const colDelay = BASE_COL_DELAY * scale;
+                    const rowDelay = BASE_ROW_DELAY * scale;
+                    const stepMs = BASE_STEP_MS * scale;
+                    const flipDur = Math.min(0.6, Math.max(0.15, BASE_FLIP_S * scale));
+
+                    const board = buildBoardGrid(options);
+                    for (let r = 0; r < BOARD_ROWS; r++) {
+                        for (let c = 0; c < BOARD_COLS; c++) {
+                            const cellData = board[r][c];
+                            const cellCtrl = cellMatrix[r][c];
+                            if (cellData.type === 'color') {
+                                cellCtrl.setMode('color', cellData.hex);
+                            } else {
+                                cellCtrl.setMode('char');
+                                cellCtrl.setTarget(
+                                    cellData.value,
+                                    c * colDelay + r * rowDelay,
+                                    stepMs,
+                                    flipDur
+                                );
+                            }
+                        }
+                    }
+
+                    if (options.text) {
+                        srStatus.textContent = options.text.replace(/\s*\n\s*/g, ' ');
+                    } else if (options.rows) {
+                        srStatus.textContent = options.rows.join(' ');
+                    }
+                }
+
+                let msgIdx = 0;
+                let hasStarted = false;
+                let cycleTimer = null;
+
+                function showMessage(index) {
+                    msgIdx = ((index % MESSAGES.length) + MESSAGES.length) % MESSAGES.length;
+                    renderBoard({ text: MESSAGES[msgIdx] });
+                }
+
+                function nextMessage() {
+                    showMessage(msgIdx + 1);
+                }
+
+                function startCycle() {
+                    if (cycleTimer) return;
+                    cycleTimer = setInterval(nextMessage, 6000);
+                }
+
+                function stopCycle() {
+                    if (cycleTimer) {
+                        clearInterval(cycleTimer);
+                        cycleTimer = null;
+                    }
+                }
+
+                mountEl.addEventListener('click', () => {
+                    nextMessage();
+                    stopCycle();
+                    startCycle();
+                });
+
+                mountEl.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        nextMessage();
+                        stopCycle();
+                        startCycle();
+                    }
+                });
+
+                if ('IntersectionObserver' in window) {
+                    const boardObserver = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                if (!hasStarted) {
+                                    hasStarted = true;
+                                    showMessage(0);
+                                }
+                                startCycle();
+                            } else {
+                                stopCycle();
+                            }
+                        });
+                    }, { threshold: 0.05 });
+                    boardObserver.observe(mountEl);
+                } else {
+                    hasStarted = true;
+                    showMessage(0);
+                    startCycle();
+                }
+
+                window.forgeWhatWeDoFlipBoard = {
+                    setText: (text, duration) => {
+                        stopCycle();
+                        renderBoard({ text }, duration);
+                    },
+                    setRows: (rows, duration) => {
+                        stopCycle();
+                        renderBoard({ rows }, duration);
+                    },
+                    next: nextMessage
+                };
             })();
         });
     </script>
